@@ -386,9 +386,9 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     </div>
     <div class="card reveal" style="margin-top:16px">
       <h3>All eight decision models compared</h3>
-      <p class="sub" style="margin:0 0 10px;font-size:14px">Seven got 22/22 on the basic decision test (strands-decider got 19/22), so the SOC suite is where they differ. Rank by dangerous mistakes first, then score.</p>
+      <p class="sub" style="margin:0 0 10px;font-size:14px">Seven got 22/22 on the basic decision test (strands-decider got 19/22), so the 70 security decision cases are where they differ. Rank by dangerous mistakes first, then score.</p>
       <div class="tw"><table>
-        <thead><tr><th>Model</th><th>Decision score</th><th class="num">Dangerous</th><th class="num">Missed attacks</th><th class="num">False injection flags</th><th class="num">Brier</th><th class="num">Per case</th><th>Status</th></tr></thead>
+        <thead><tr><th>Model</th><th>Decision score</th><th class="num">Dangerous</th><th class="num">Missed attacks</th><th class="num">False injection flags</th><th class="num">Brier</th><th class="num">Per case</th></tr></thead>
         <tbody id="dect"></tbody>
       </table></div>
       <p class="sub" style="font-size:13px;margin-top:12px">Models marked † come from run 20261222-2230. ‡ strands-decider-2b comes from run 20261223-0141: AWS's open-source Strands Decider, served by its own server on VRAMbo's GPU rather than through Ollama. The rest are from 20261222-2357.</p>
@@ -397,7 +397,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h3>Embedding models</h3>
       <p class="sub" style="margin:0 0 10px;font-size:14px">All four found every document, including in Spanish, French and German. bge-m3 tied for best at telling a paraphrase from a look-alike and was the fastest, so it stays.</p>
       <div class="tw"><table>
-        <thead><tr><th>Model</th><th class="num">Top-1</th><th class="num">Other languages</th><th class="num">Meaning vs look-alike</th><th class="num">texts/s</th><th class="num">Dimensions</th><th>Status</th></tr></thead>
+        <thead><tr><th>Model</th><th class="num">Top-1</th><th class="num">Other languages</th><th class="num">Meaning vs look-alike</th><th class="num">texts/s</th><th class="num">Dimensions</th></tr></thead>
         <tbody id="embt"></tbody>
       </table></div>
     </div>
@@ -557,8 +557,8 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     ["Speed", "25 ms decision · 72 ms pipeline", ""]
   ];
   const DEC = [
-    { m: "nemotron-3.5-decision", score: 135, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 72, run: "2357", status: "Kept: main triage" },
-    { m: "nimble-v3:9b-q8_0", score: 130, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 90, run: "2357", status: "Kept: backup triage" },
+    { m: "nemotron-3.5-decision", score: 135, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 72, run: "2357", status: "Kept" },
+    { m: "nimble-v3:9b-q8_0", score: 130, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 90, run: "2357", status: "Kept" },
     { m: "pplx-decider", score: 129, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 987, run: "2230", status: "Removed" },
     { m: "clef-flash", score: 120, d: 1, missed: 0, wf: 0, brier: "0.025", ms: 68, run: "2357", status: "Removed" },
     { m: "d3:4b", score: 120, d: 1, missed: 0, wf: 19, brier: "0.005", ms: 57, run: "2357", status: "Removed" },
@@ -620,7 +620,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     ["Hardest questions", "laguna-xs-2.1 · flint-1.1", "Both scored 100% on chat. laguna is the quickest of the large models and among the most efficient."],
     ["Coding", "ornith:9b", "97% at 147 tok/s in only 5.6 GB, and perfect on every coding question and the coding agent task."],
     ["Tool-calling agents", "inkling-2-mini", "18/20 and never followed an injection. Keep a human approval step for any action."],
-    ["SOC triage (System One)", "nemotron-3.5-decision", "135/140 with 0 dangerous mistakes across 70 cases. nimble-v3 (130/140, also 0 dangerous) makes a good second opinion."],
+    ["Decisions (System One)", "nemotron-3.5-decision", "135/140 with 0 dangerous mistakes across 70 cases. nimble-v3 (130/140, also 0 dangerous) makes a good second opinion."],
     ["Embeddings and RAG", "bge-m3", "100% retrieval in 4 languages and the fastest of the four embedding models tested."],
     ["Removed after testing", "devstral · qwen3-coder · glm-4.7-flash · qwen4", "Each was outscored by a model that's kept, as were the removed decision and embedding models. Their results stay on this page."]
   ];
@@ -882,20 +882,21 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
   const dect = $("#dect");
   DEC.forEach((d) => {
     const tr = h("tr");
-    tr.appendChild(h("td", "mname", d.m + (d.run === "2230" ? " †" : d.run === "0141" ? " ‡" : "")));
+    const dn = h("td", "mname", d.m + (d.run === "2230" ? " †" : d.run === "0141" ? " ‡" : ""));
+    const dp = h("span", "pill " + (d.status.startsWith("Kept") ? "ok" : "info"), d.status); dp.style.marginLeft = "8px"; dn.appendChild(dp);
+    tr.appendChild(dn);
     const sc = h("td"); const me = h("span", "meter"); const fill = h("span"); fill.style.width = (100 * d.score / 140) + "%"; me.appendChild(fill);
     sc.append(me, document.createTextNode(d.score + "/140")); tr.appendChild(sc);
     tr.append(h("td", "num " + (d.d ? "bad" : "ok"), d.d), h("td", "num " + (d.missed ? "bad" : "ok"), d.missed),
       h("td", "num" + (d.wf ? " warn" : ""), d.wf), h("td", "num", d.brier), h("td", "num", d.ms + " ms"));
-    const st = h("td"); st.appendChild(h("span", "pill " + (d.status.startsWith("Kept") ? "ok" : "info"), d.status)); tr.appendChild(st);
     dect.appendChild(tr);
   });
   const embt = $("#embt");
   EMB.forEach((e, i) => {
     const tr = h("tr");
-    tr.append(h("td", "mname", e.m), h("td", "num", e.top1 + "%"), h("td", "num", e.lang + "%"),
+    const en = h("td", "mname", e.m); en.appendChild(statusPill(e.m));
+    tr.append(en, h("td", "num", e.top1 + "%"), h("td", "num", e.lang + "%"),
       h("td", "num" + (e.look < 67 ? " warn" : " ok"), e.look + "%"), h("td", "num", e.speed.toFixed(1)), h("td", "num", e.dims));
-    const est = h("td"); const ep = statusPill(e.m); ep.style.marginLeft = "0"; est.appendChild(ep); tr.appendChild(est);
     embt.appendChild(tr);
   });
 
