@@ -420,6 +420,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="card reveal">
         <h3 id="hwtitle">Tokens per watt (chat test)</h3>
         <div class="chart" id="hwbars" role="img" aria-label="Bar chart of hardware readings by model in the chat test"></div>
+        <div class="legend" id="hwlegend" style="display:none"><span><i style="background:var(--bar)"></i>Chat and coding</span><span><i style="background:var(--bar-2)"></i>Decision</span><span><i style="background:var(--accent-3)"></i>Embedding</span></div>
         <p class="sub" id="hwnote" style="font-size:13px">Higher is better. GPU power only.</p>
       </div>
       <div class="card reveal">
@@ -815,20 +816,33 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
 
   let hwMetric = "tpw";
   const HWM = {
-    tpw: { t: "Tokens per watt (chat test)", n: "Higher is better. GPU power only.", v: (r) => r[7], f: (v) => v.toFixed(2), max: null },
-    power: { t: "GPU power, average (chat test)", n: "Watts. The tooltip shows the peak. The RTX 5080 limit is 360 W.", v: (r) => r[5], f: (v) => v + " W", max: 360 },
-    temp: { t: "GPU temperature, max (chat test)", n: "°C. A warning would show at 83 °C or above.", v: (r) => r[4], f: (v) => v + " °C", max: 90 },
-    vram: { t: "VRAM used, max (chat test)", n: "GB of 16 GB. Mixture-of-experts models fill the card and stay fast.", v: (r) => r[8], f: (v) => v.toFixed(1) + " GB", max: 16 }
+    tpw: { t: "Tokens per watt (chat test)", n: "Higher is better. GPU power only. Chat and coding models only: decision and embedding models don't generate text, so they have no tokens-per-watt figure.", v: (r) => r[7], f: (v) => v.toFixed(2), max: null },
+    power: { t: "GPU power, average", n: "Watts, from each model's most demanding test. The tooltip shows the peak and which test. The RTX 5080 limit is 360 W.", v: (r) => r[5], f: (v) => v + " W", max: 360 },
+    temp: { t: "GPU temperature, max", n: "°C, from each model's hottest test. A warning would show at 83 °C or above.", v: (r) => r[4], f: (v) => v + " °C", max: 90 },
+    vram: { t: "VRAM used, max", n: "GB of 16 GB, from each model's largest test.", v: (r) => r[8], f: (v) => v.toFixed(1) + " GB", max: 16 }
   };
+  const KIND = (suite) => suite === "decision" || suite === "soc" ? "decision" : suite === "embed" ? "embedding" : "chat";
   function hwBars() {
     const M = HWM[hwMetric];
     $("#hwtitle").textContent = M.t; $("#hwnote").textContent = M.n;
-    const rows = HW.filter((r) => r[1] === "chat" && M.v(r) != null).sort((a, b) => M.v(b) - M.v(a));
-    hbars($("#hwbars"), rows.map((r) => ({
-      label: r[0], value: M.v(r), text: M.f(M.v(r)),
-      color: hwMetric === "temp" && r[4] >= 65 ? css("--warn") : css("--bar"),
-      tip: [r[0], [`${r[5]} W avg · ${r[6]} W peak`, `${r[3]} °C avg · ${r[4]} °C max`, `${r[8]} GB VRAM · ${r[7]} tok/W`]]
-    })), { max: M.max ?? undefined });
+    let rows;
+    if (hwMetric === "tpw") {
+      rows = HW.filter((r) => r[1] === "chat" && M.v(r) != null);
+    } else {   // one bar per model: its highest reading across its own tests (judging excluded)
+      const best = {};
+      HW.filter((r) => r[1] !== "judge" && M.v(r) != null).forEach((r) => { if (!best[r[0]] || M.v(r) > M.v(best[r[0]])) best[r[0]] = r; });
+      rows = Object.values(best);
+    }
+    rows.sort((a, b) => M.v(b) - M.v(a));
+    hbars($("#hwbars"), rows.map((r) => {
+      const kind = KIND(r[1]);
+      return {
+        label: r[0], value: M.v(r), text: M.f(M.v(r)),
+        color: hwMetric === "temp" && r[4] >= 65 ? css("--warn") : kind === "chat" ? css("--bar") : kind === "decision" ? css("--bar-2") : css("--accent-3"),
+        tip: [r[0], [`${kind} model · ${r[1]} test`, `${r[5]} W avg · ${r[6]} W peak`, `${r[3]} °C avg · ${r[4]} °C max`, `${r[8]} GB VRAM` + (r[7] != null ? ` · ${r[7]} tok/W` : "")]]
+      };
+    }), { max: M.max ?? undefined });
+    const lg = $("#hwlegend"); if (lg) lg.style.display = hwMetric === "tpw" ? "none" : "";
   }
   document.querySelectorAll("[data-hw]").forEach((b) => b.addEventListener("click", () => {
     hwMetric = b.dataset.hw;
@@ -922,9 +936,6 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
 
   // ---------- theme ----------
   const root = document.documentElement;
-  let stored = null;
-  try { stored = localStorage.getItem("vb-theme"); } catch (e) {}
-  const prefers = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
   function setTheme(t) {
     root.dataset.theme = t;
     $("#ic-sun").style.display = t === "dark" ? "" : "none";
@@ -933,12 +944,11 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
   }
   $("#theme").addEventListener("click", () => {
     const t = root.dataset.theme === "dark" ? "light" : "dark";
-    try { localStorage.setItem("vb-theme", t); } catch (e) {}
     setTheme(t);
   });
 
   function drawAll() { scatter(); leaderboard(); agentBars(); socBars(); hwBars(); ups(); }
-  setTheme(stored || prefers);
+  setTheme("dark");   // always open in dark mode; the button switches for this visit only
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(drawAll, 120); });
 
   // ---------- reveal + active nav ----------
