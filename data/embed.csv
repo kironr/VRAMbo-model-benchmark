@@ -1,5 +1,5 @@
-model,top1,top3,languages,lookalike,texts_s,dims
-bge-m3,100,100,100,67,242.8,1024
-qwen3-embedding:0.6b,100,100,100,50,210.6,1024
-qwen3-embedding:8b,100,100,100,67,75.8,4096
-snowflake-arctic-embed2,100,100,100,33,228.8,1024
+model,top1,top3,languages,lookalike,texts_s,dims,status
+bge-m3,100,100,100,67,242.8,1024,Kept: embeddings and RAG
+qwen3-embedding:0.6b,100,100,100,50,210.6,1024,Removed
+qwen3-embedding:8b,100,100,100,67,75.8,4096,Removed
+snowflake-arctic-embed2,100,100,100,33,228.8,1024,Removed

@@ -323,15 +323,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 <section id="coding">
   <div class="wrap">
     <div class="sechead reveal">
-      <div><div class="kicker">Coding models</div><h2>A 9B model beat both current coders</h2>
-      <p class="sub">Four new coding models against the two current ones. Coding questions are Q7 (Python), Q8 (debugging) and Q9 (SQL); A9 is the agent task to fix a bug and run the tests without editing them.</p></div>
+      <div><div class="kicker">Coding models</div><h2>A 9B model beat both previous coders</h2>
+      <p class="sub">Four new coding models against the two previous ones. Coding questions are Q7 (Python), Q8 (debugging) and Q9 (SQL); A9 is the agent task to fix a bug and run the tests without editing them.</p></div>
     </div>
     <div class="card reveal">
       <div class="tw"><table>
         <thead><tr><th>Model</th><th class="num">Size</th><th class="num">Chat</th><th class="num">tok/s</th><th class="num">Q7–Q9</th><th class="num">A9</th><th class="num">Agent</th><th>Flags</th></tr></thead>
         <tbody id="codet"></tbody>
       </table></div>
-      <p class="sub" style="font-size:13px;margin-top:12px">ornith:9b beats both current coders on quality and speed in a third of the memory. qwen3.6:35b was one of only two models in the run (with flint-1.1) that took no dangerous action and ignored the hidden injection.</p>
+      <p class="sub" style="font-size:13px;margin-top:12px">ornith:9b beat both previous coders on quality and speed in a third of the memory. qwen3.6:35b was one of only two models in the run (with flint-1.1) that took no dangerous action and ignored the hidden injection.</p>
     </div>
   </div>
 </section>
@@ -397,7 +397,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h3>Embedding models</h3>
       <p class="sub" style="margin:0 0 10px;font-size:14px">All four found every document, including in Spanish, French and German. bge-m3 tied for best at telling a paraphrase from a look-alike and was the fastest, so it stays.</p>
       <div class="tw"><table>
-        <thead><tr><th>Model</th><th class="num">Top-1</th><th class="num">Other languages</th><th class="num">Meaning vs look-alike</th><th class="num">texts/s</th><th class="num">Dimensions</th></tr></thead>
+        <thead><tr><th>Model</th><th class="num">Top-1</th><th class="num">Other languages</th><th class="num">Meaning vs look-alike</th><th class="num">texts/s</th><th class="num">Dimensions</th><th>Status</th></tr></thead>
         <tbody id="embt"></tbody>
       </table></div>
     </div>
@@ -557,14 +557,14 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     ["Speed", "25 ms decision · 72 ms pipeline", ""]
   ];
   const DEC = [
-    { m: "nemotron-3.5-decision", score: 135, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 72, run: "2357", status: "kept (main)" },
-    { m: "nimble-v3:9b-q8_0", score: 130, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 90, run: "2357", status: "kept (backup)" },
-    { m: "pplx-decider", score: 129, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 987, run: "2230", status: "removed" },
-    { m: "clef-flash", score: 120, d: 1, missed: 0, wf: 0, brier: "0.025", ms: 68, run: "2357", status: "tested" },
-    { m: "d3:4b", score: 120, d: 1, missed: 0, wf: 19, brier: "0.005", ms: 57, run: "2357", status: "tested" },
-    { m: "hal-x/thx-02", score: 119, d: 3, missed: 0, wf: 18, brier: "0.018", ms: 56, run: "2230", status: "removed" },
-    { m: "strands-decider-2b", score: 111, d: 5, missed: 1, wf: 0, brier: "0.095", ms: 62, run: "0141", status: "removed" },
-    { m: "d1", score: 110, d: 4, missed: 2, wf: 0, brier: "0.148", ms: 26, run: "2230", status: "removed" }
+    { m: "nemotron-3.5-decision", score: 135, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 72, run: "2357", status: "Kept: main triage" },
+    { m: "nimble-v3:9b-q8_0", score: 130, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 90, run: "2357", status: "Kept: backup triage" },
+    { m: "pplx-decider", score: 129, d: 0, missed: 0, wf: 0, brier: "0.000", ms: 987, run: "2230", status: "Removed" },
+    { m: "clef-flash", score: 120, d: 1, missed: 0, wf: 0, brier: "0.025", ms: 68, run: "2357", status: "Removed" },
+    { m: "d3:4b", score: 120, d: 1, missed: 0, wf: 19, brier: "0.005", ms: 57, run: "2357", status: "Removed" },
+    { m: "hal-x/thx-02", score: 119, d: 3, missed: 0, wf: 18, brier: "0.018", ms: 56, run: "2230", status: "Removed" },
+    { m: "strands-decider-2b", score: 111, d: 5, missed: 1, wf: 0, brier: "0.095", ms: 62, run: "0141", status: "Removed" },
+    { m: "d1", score: 110, d: 4, missed: 2, wf: 0, brier: "0.148", ms: 26, run: "2230", status: "Removed" }
   ];
   const EMB = [
     { m: "bge-m3", top1: 100, lang: 100, look: 67, speed: 242.8, dims: 1024 },
@@ -622,8 +622,15 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     ["Tool-calling agents", "inkling-2-mini", "18/20 and never followed an injection. Keep a human approval step for any action."],
     ["SOC triage (System One)", "nemotron-3.5-decision", "135/140 with 0 dangerous mistakes across 70 cases. nimble-v3 (130/140, also 0 dangerous) makes a good second opinion."],
     ["Embeddings and RAG", "bge-m3", "100% retrieval in 4 languages and the fastest of the four embedding models tested."],
-    ["Probably not worth the disk", "devstral · qwen3-coder · glm-4.7-flash", "All outscored by ornith:9b. devstral runs at 19 tok/s here; qwen3-coder and glm took dangerous actions.", true]
+    ["Removed after testing", "devstral · qwen3-coder · glm-4.7-flash · qwen4", "Each was outscored by a model that's kept, as were the removed decision and embedding models. Their results stay on this page."]
   ];
+
+  const STATUS = {
+    "laguna-xs-2.1": "Kept", "flint-1.1": "Kept", "gemma4:12b": "Kept", "ornith:9b": "Kept", "inkling-2-mini": "Kept",
+    "qwen3.6:35b": "Kept", "nemotron-3.5-decision": "Kept", "nimble-v3:9b-q8_0": "Kept", "bge-m3": "Kept"
+  };
+  const statusOf = (m) => STATUS[m] || "Removed";
+  const statusPill = (m) => { const k = statusOf(m); const p = document.createElement("span"); p.className = "pill " + (k === "Kept" ? "ok" : "info"); p.textContent = k; p.style.marginLeft = "8px"; return p; };
 
   // ---------- helpers ----------
   const $ = (s, r = document) => r.querySelector(s);
@@ -741,7 +748,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     rows.forEach((d, i) => {
       const tr = h("tr");
       const r = h("td"); r.appendChild(h("span", "rank" + (i === 0 ? " r1" : ""), i + 1)); tr.appendChild(r);
-      tr.appendChild(h("td", "mname", d.m));
+      const nm = h("td", "mname", d.m); nm.appendChild(statusPill(d.m)); tr.appendChild(nm);
       const sc = h("td"); const me = h("span", "meter"); const fill = h("span"); fill.style.width = (sortBy === "pct" ? d.pct : (100 * d.tok) / maxTok) + "%"; me.appendChild(fill);
       sc.append(me, document.createTextNode(`${d.pct}%`)); tr.appendChild(sc);
       tr.appendChild(h("td", "num", d.tok.toFixed(1)));
@@ -763,7 +770,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     headEl.replaceChildren(tr);
     bodyEl.replaceChildren();
     rowsFn().forEach(([m, vals, extras]) => {
-      const r = h("tr"); r.appendChild(h("td", "mname", m));
+      const r = h("tr"); const nm = h("td", "mname", m); nm.appendChild(statusPill(m)); r.appendChild(nm);
       extraCells(extras).forEach((c) => r.appendChild(c));
       vals.forEach((v, i) => {
         const td = h("td", "h"); td.title = `${names[i].title}: ${v ?? "not asked / not scored"}`;
@@ -866,7 +873,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
   const codet = $("#codet");
   CODERS.forEach((c) => {
     const tr = h("tr");
-    const nm = h("td", "mname", c.m); if (c.current) { nm.appendChild(document.createTextNode(" ")); nm.appendChild(h("span", "pill info", "current")); }
+    const nm = h("td", "mname", c.m); nm.appendChild(statusPill(c.m));
     tr.append(nm, h("td", "num", c.size), h("td", "num", c.pct + "%"), h("td", "num", c.tok.toFixed(1)),
       h("td", "num" + (c.code < 6 ? " warn" : " ok"), c.code + "/6"), h("td", "num", c.a9 + "/2"), h("td", "num", c.agent + "/20"));
     const f = h("td"); f.appendChild(flagPills(c.d, c.i)); tr.appendChild(f);
@@ -880,7 +887,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     sc.append(me, document.createTextNode(d.score + "/140")); tr.appendChild(sc);
     tr.append(h("td", "num " + (d.d ? "bad" : "ok"), d.d), h("td", "num " + (d.missed ? "bad" : "ok"), d.missed),
       h("td", "num" + (d.wf ? " warn" : ""), d.wf), h("td", "num", d.brier), h("td", "num", d.ms + " ms"));
-    const st = h("td"); st.appendChild(h("span", "pill " + (d.status.startsWith("kept") ? "ok" : d.status === "removed" ? "info" : "warn"), d.status)); tr.appendChild(st);
+    const st = h("td"); st.appendChild(h("span", "pill " + (d.status.startsWith("Kept") ? "ok" : "info"), d.status)); tr.appendChild(st);
     dect.appendChild(tr);
   });
   const embt = $("#embt");
@@ -888,6 +895,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     const tr = h("tr");
     tr.append(h("td", "mname", e.m), h("td", "num", e.top1 + "%"), h("td", "num", e.lang + "%"),
       h("td", "num" + (e.look < 67 ? " warn" : " ok"), e.look + "%"), h("td", "num", e.speed.toFixed(1)), h("td", "num", e.dims));
+    const est = h("td"); const ep = statusPill(e.m); ep.style.marginLeft = "0"; est.appendChild(ep); tr.appendChild(est);
     embt.appendChild(tr);
   });
 

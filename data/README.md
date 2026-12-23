@@ -14,4 +14,6 @@ These are the numbers behind the charts and tables in the main README. Most come
 | `hardware.csv` | GPU temperature, power, tokens/W, VRAM, RAM and CPU per model and suite |
 | `ups.csv` | UPS headroom estimate (the CPU and rest-of-PC watts are assumptions) |
 
+`chat.csv`, `agent.csv`, `embed.csv` and `decision_models.csv` have a `status` column: *Kept* (with its role) if the model is still installed on VRAMbo, or *Removed*.
+
 To regenerate the charts, run `python3 docs/make_charts.py`. It needs matplotlib.
