@@ -61,7 +61,7 @@ ax.bar([r["stage"] for r in st], pct, color=[BLUE if p == 100 else ORANGE for p 
 for i, r in enumerate(st):
     ax.text(i, pct[i] + 1.5, f'{r["score"]}/{r["max"]}', ha="center", fontsize=9)
 ax.set_ylim(0, 112); ax.set_ylabel("Score (%)")
-ax.set_title("SOC pipeline by stage: nemotron-3.5-decision, 135/140, 0 dangerous mistakes", loc="left", fontsize=10)
+ax.set_title("nemotron-3.5-decision: decision score by stage, 135/140, 0 dangerous mistakes", loc="left", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT + "soc_pipeline.png", dpi=150); plt.close()
 
 # 5. decision models compared
@@ -74,7 +74,7 @@ for i, r in enumerate(dm):
     extra = f'{d} dangerous' if d else "0 dangerous"
     if int(r["missed"]): extra += f', {r["missed"]} missed attack' + ("s" if int(r["missed"]) > 1 else "")
     ax.text(int(r["pipeline_score"]) + 1, i, f'{r["pipeline_score"]}/140  ({extra}, {r["pipeline_ms"]} ms)', va="center", fontsize=9)
-ax.set_xlim(0, 215); ax.set_xticks(range(0, 141, 20)); ax.set_xlabel("SOC pipeline score (70 cases x 2)")
-ax.set_title("Decision models on the SOC suite: only green bars made no dangerous mistakes", loc="left", fontsize=10)
+ax.set_xlim(0, 215); ax.set_xticks(range(0, 141, 20)); ax.set_xlabel("Decision score (70 security cases x 2)")
+ax.set_title("Decision models: only green bars made no dangerous mistakes", loc="left", fontsize=10)
 fig.tight_layout(); fig.savefig(OUT + "decision_models.png", dpi=150); plt.close()
 print("charts written to", OUT)

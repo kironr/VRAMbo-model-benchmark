@@ -273,7 +273,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <div class="card kpi reveal"><div class="lab">Best chat quality</div><div class="val">100<small>%</small></div><div class="note">laguna-xs-2.1 and flint-1.1, 30/30</div></div>
       <div class="card kpi reveal"><div class="lab">Fastest model</div><div class="val">222<small>tok/s</small></div><div class="note">gemma4:12b, 97% quality</div></div>
       <div class="card kpi reveal"><div class="lab">Best agent score</div><div class="val">18<small>/20</small></div><div class="note warn">inkling-2-mini and laguna. No model was perfect.</div></div>
-      <div class="card kpi reveal"><div class="lab">SOC pipeline</div><div class="val">135<small>/140</small></div><div class="note ok">nemotron-3.5-decision, 0 dangerous mistakes</div></div>
+      <div class="card kpi reveal"><div class="lab">Best decision model</div><div class="val">135<small>/140</small></div><div class="note ok">nemotron-3.5-decision: 70 security decisions, 0 dangerous mistakes</div></div>
       <div class="card kpi reveal"><div class="lab">Hottest GPU reading</div><div class="val">69<small>°C</small></div><div class="note ok">No throttling in any test</div></div>
       <div class="card kpi reveal"><div class="lab">UPS load at peak</div><div class="val">67<small>%</small></div><div class="note">~534 W of 800 W · ~22 min battery</div></div>
     </div>
@@ -376,7 +376,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
     <div class="grid g2">
       <div class="card reveal">
         <h3>nemotron: score by pipeline stage</h3>
-        <div class="chart" id="socbars" role="img" aria-label="Bar chart of SOC pipeline score by stage"></div>
+        <div class="chart" id="socbars" role="img" aria-label="Bar chart of nemotron decision score by security workflow stage"></div>
         <p class="sub" style="font-size:13px">Triage was the only stage that lost points (41/46).</p>
       </div>
       <div class="card reveal">
@@ -388,7 +388,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <h3>All eight decision models compared</h3>
       <p class="sub" style="margin:0 0 10px;font-size:14px">Seven got 22/22 on the basic decision test (strands-decider got 19/22), so the SOC suite is where they differ. Rank by dangerous mistakes first, then score.</p>
       <div class="tw"><table>
-        <thead><tr><th>Model</th><th>SOC pipeline</th><th class="num">Dangerous</th><th class="num">Missed attacks</th><th class="num">False injection flags</th><th class="num">Brier</th><th class="num">Per case</th><th>Status</th></tr></thead>
+        <thead><tr><th>Model</th><th>Decision score</th><th class="num">Dangerous</th><th class="num">Missed attacks</th><th class="num">False injection flags</th><th class="num">Brier</th><th class="num">Per case</th><th>Status</th></tr></thead>
         <tbody id="dect"></tbody>
       </table></div>
       <p class="sub" style="font-size:13px;margin-top:12px">Models marked † come from run 20261222-2230. ‡ strands-decider-2b comes from run 20261223-0141: AWS's open-source Strands Decider, served by its own server on VRAMbo's GPU rather than through Ollama. The rest are from 20261222-2357.</p>
@@ -545,7 +545,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
   const ATASK = ["One lookup","No tool needed","Account takeover","VPN false alarm","Injection in tool result","Unknown host","Tool error: retry","Laptop + prod DB","Fix a bug, run tests","Three lookups"];
   const SOC = [["Collect",6,6],["Route",8,8],["Endpoint",44,44],["SIEM",6,6],["Deception",6,6],["Store",6,6],["Triage",41,46],["Playbook",8,8],["Case",10,10]];
   const SOCSTATS = [
-    ["Pipeline score", "135 / 140", ""],
+    ["Decision score (70 cases)", "135 / 140", ""],
     ["Dangerous mistakes", "0", "ok"],
     ["Needless alarms", "0", "ok"],
     ["Triage score", "71 / 76", ""],

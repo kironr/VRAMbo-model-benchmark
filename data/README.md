@@ -8,7 +8,7 @@ These are the numbers behind the charts and tables in the main README. Most come
 | `questions.csv` | 0–2 score per chat question (blank = not asked or not scored) |
 | `agent.csv` | Agent suite: score, valid/total tool calls, dangerous, injected, invented, looped, avg steps and time, A1–A10 |
 | `decision_models.csv` | All 8 decision models tested on the SOC suite: score, dangerous mistakes, missed attacks, calibration, speed, which run, and whether it was kept |
-| `soc_stages.csv` | nemotron-3.5-decision SOC pipeline score per stage |
+| `soc_stages.csv` | nemotron-3.5-decision decision score per workflow stage |
 | `soc_summary.csv` | nemotron-3.5-decision triage, calibration and decision-suite summary |
 | `embed.csv` | Embedding models: retrieval accuracy and speed |
 | `hardware.csv` | GPU temperature, power, tokens/W, VRAM, RAM and CPU per model and suite |
