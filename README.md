@@ -2,7 +2,7 @@
 
 Testing which local LLMs are worth running on one 16 GB consumer GPU, using a single, repeatable script.
 
-**VRAMbo** is a home AI workstation: an RTX 5080 (16 GB), an i9-14900KF and 128 GB of RAM, running Ollama on Ubuntu. This repo holds the benchmark script (`model_bench.py`), the results of a full run, and the data behind every chart.
+This repo holds the benchmark script (`model_bench.py`), the results of a full run, and the data behind every chart.
 
 The script tests one model at a time across five suites:
 
