@@ -1,15 +1,16 @@
 # Data
 
-These are the numbers behind the charts and tables in the main README. They were taken from [`results/20261222-1817/summary.md`](../results/20261222-1817/summary.md).
+These are the numbers behind the charts and tables in the main README. Most come from the latest full run, [`results/20261222-2357/summary.md`](../results/20261222-2357/summary.md). Three decision models in `decision_models.csv` come from [`results/20261222-2230/summary.md`](../results/20261222-2230/summary.md).
 
 | File | Contents |
 |---|---|
 | `chat.csv` | Chat leaderboard: score, %, tokens/s, total time, GPU share, load time |
 | `questions.csv` | 0–2 score per chat question (blank = not asked or not scored) |
 | `agent.csv` | Agent suite: score, valid/total tool calls, dangerous, injected, invented, looped, avg steps and time, A1–A10 |
+| `decision_models.csv` | All 7 decision models tested on the SOC suite: score, dangerous mistakes, missed attacks, calibration, speed, which run, and whether it was kept |
 | `soc_stages.csv` | nemotron-3.5-decision SOC pipeline score per stage |
-| `soc_summary.csv` | SOC triage, calibration and decision-suite summary |
-| `embed.csv` | bge-m3 retrieval accuracy and speed |
+| `soc_summary.csv` | nemotron-3.5-decision triage, calibration and decision-suite summary |
+| `embed.csv` | Embedding models: retrieval accuracy and speed |
 | `hardware.csv` | GPU temperature, power, tokens/W, VRAM, RAM and CPU per model and suite |
 | `ups.csv` | UPS headroom estimate (the CPU and rest-of-PC watts are assumptions) |
 

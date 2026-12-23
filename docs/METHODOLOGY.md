@@ -1,6 +1,6 @@
 # Methodology
 
-This document explains how `model_bench.py` tests and scores models. It describes the version in this repo, which produced run `20261222-1817`.
+This document explains how `model_bench.py` tests and scores models. It describes the version in this repo, which produced runs `20261222-1817`, `20261222-2230` and `20261222-2357`.
 
 ## General rules
 

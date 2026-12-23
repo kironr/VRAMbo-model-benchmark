@@ -1,6 +1,10 @@
 # benchmark output: only published runs are committed
 results/*
 !results/20261222-1817/
+!results/20261222-2230/
+!results/20261222-2357/
+# the raw log duplicates the other files and is large
+results/*/raw.jsonl
 __pycache__/
 *.pyc
 .DS_Store
