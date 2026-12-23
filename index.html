@@ -487,7 +487,6 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
           <li>Every model used its default Ollama build and a 16K context.</li>
           <li>strands-decider ran on its own server outside Ollama without its speed-up libraries, so its speed is understated. Sharing the GPU with it didn't measurably affect nemotron or nimble: their scores and per-case times matched their solo runs.</li>
           <li>The embedding test is easy, and it doesn't add the query instructions qwen3-embedding expects.</li>
-          <li>muse-glimmer (needs 24 GB) and two Apple-only (MLX) decision models couldn't be tested.</li>
           <li>Tokens per watt counts GPU power only.</li>
         </ul>
       </div>
