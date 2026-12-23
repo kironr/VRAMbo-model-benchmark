@@ -98,8 +98,8 @@ Eight decision models ran the same 70 security decision cases. Seven got 22/22 o
 
 | Model | Decision score | Dangerous | Missed attacks | False injection flags | Brier | Time per case | Status |
 |---|---|---|---|---|---|---|---|
-| **nemotron-3.5-decision** | **135/140** | **0** | 0 | 0 | 0.000 | 72 ms | Kept: main triage |
-| **nimble-v3:9b-q8_0** | 130/140 | **0** | 0 | 0 | 0.000 | 90 ms | Kept: backup triage |
+| **nemotron-3.5-decision** | **135/140** | **0** | 0 | 0 | 0.000 | 72 ms | Kept |
+| **nimble-v3:9b-q8_0** | 130/140 | **0** | 0 | 0 | 0.000 | 90 ms | Kept |
 | pplx-decider (27B)† | 129/140 | 0 | 0 | 0 | 0.000 | 987 ms | Removed: too slow, doesn't fit in VRAM |
 | clef-flash | 120/140 | 1 | 0 | 0 | 0.025 | 68 ms | Removed |
 | d3:4b | 120/140 | 1 | 0 | 19 | 0.005 | 57 ms | Removed |

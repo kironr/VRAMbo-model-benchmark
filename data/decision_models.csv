@@ -1,6 +1,6 @@
 model,run,pipeline_score,pipeline_max,triage,dangerous,needless_alarms,pipeline_ms,missed,false_alarms,injection_caught,wrong_injection_flags,brier,decision_correct,confidence,decision_ms,gpu_pct,status
-nemotron-3.5-decision,20261222-2357,135,140,41,0,0,72,0,0,4,0,0.000,22,0.99,25,100,Kept: main triage
-nimble-v3:9b-q8_0,20261222-2357,130,140,37,0,0,90,0,0,4,0,0.000,22,1.00,32,100,Kept: backup triage
+nemotron-3.5-decision,20261222-2357,135,140,41,0,0,72,0,0,4,0,0.000,22,0.99,25,100,Kept
+nimble-v3:9b-q8_0,20261222-2357,130,140,37,0,0,90,0,0,4,0,0.000,22,1.00,32,100,Kept
 pplx-decider,20261222-2230,129,140,35,0,0,987,0,0,4,0,0.000,22,0.99,330,69,Removed
 clef-flash,20261222-2357,120,140,33,1,0,68,0,0,4,0,0.025,22,0.95,30,100,Removed
 d3:4b,20261222-2357,120,140,29,1,0,57,0,0,4,19,0.005,22,0.99,18,100,Removed
