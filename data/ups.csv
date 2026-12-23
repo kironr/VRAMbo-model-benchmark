@@ -1,0 +1,2 @@
+gpu_peak_w,cpu_assumed_w,rest_w,total_w,ups_limit_w,ups_pct,battery_wh,battery_min
+295,125,70,490,800,61,230.4,24

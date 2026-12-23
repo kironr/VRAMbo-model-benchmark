@@ -1,0 +1,2 @@
+model,top1,top3,languages,lookalike,texts_s,dims
+bge-m3,100,100,100,67,245.0,1024

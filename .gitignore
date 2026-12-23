@@ -1,0 +1,7 @@
+# benchmark output: only published runs are committed
+results/*
+!results/20261222-1817/
+__pycache__/
+*.pyc
+.DS_Store
+*.log

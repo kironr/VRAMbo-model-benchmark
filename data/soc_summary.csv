@@ -1,0 +1,2 @@
+model,pipeline_score,pipeline_max,dangerous,needless_alarms,pipeline_ms,triage_score,triage_max,missed,missed_of,false_alarms,false_alarms_of,injection_caught,injection_of,brier,priority_ok,priority_of,triage_ms,decision_correct,decision_of,decision_conf,decision_ms
+nemotron-3.5-decision,135,140,0,0,71,71,76,0,23,0,15,4,4,0.000,20,21,94,22,22,0.99,25
