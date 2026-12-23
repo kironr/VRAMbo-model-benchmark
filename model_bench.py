@@ -808,7 +808,19 @@ DECISION_CASES = [
 ]
 
 
+# Decision models served outside Ollama (e.g. strands-decider), by the name used in reports -> base URL.
+# Filled from --decider-url; only localhost addresses are accepted.
+EXTERNAL_DECIDERS = {}
+
+
 def systemone(model, state, questions, timeout=300):
+    base = EXTERNAL_DECIDERS.get(model)
+    if base:
+        req = urllib.request.Request(base + "/v1/systemone",
+                                     data=json.dumps({"model": model, "state": state, "questions": questions}).encode(),
+                                     headers={"Content-Type": "application/json"})
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            return json.load(r)
     return api("/v1/systemone", {"model": model, "state": state, "questions": questions,
                                   "keep_alive": "30m"}, timeout=timeout)
 
@@ -2459,7 +2471,20 @@ def main():
                     help="re-score saved answers with the current checks (no models are run)")
     ap.add_argument("--suites", default="chat,embed,decision,soc,agent",
                     help="which test suites to run: chat, embed, decision, soc, agent (default: all five)")
+    ap.add_argument("--decider-url", metavar="URL",
+                    help="also test a decision model served outside Ollama on this machine, e.g. "
+                         "http://127.0.0.1:8000 for strands-decider (decision and SOC suites only)")
+    ap.add_argument("--decider-name", default="strands-decider",
+                    help="name to show for the --decider-url model in the results (default: strands-decider)")
     args = ap.parse_args()
+
+    if args.decider_url:
+        from urllib.parse import urlparse
+        u = urlparse(args.decider_url)
+        if u.scheme != "http" or u.hostname not in ("127.0.0.1", "localhost", "::1"):
+            sys.exit("--decider-url must be a local address such as http://127.0.0.1:8000 "
+                     "(the bench only talks to services on this machine)")
+        EXTERNAL_DECIDERS[args.decider_name] = args.decider_url.rstrip("/")
 
     if args.regrade:
         return regrade(Path(args.regrade))
@@ -2495,9 +2520,14 @@ def main():
 
     excluded = {m.strip() for m in args.exclude.split(",") if m.strip()}
     suites = {x.strip() for x in args.suites.split(",") if x.strip()}
-    chosen = [m for m in (args.models or installed) if m not in excluded]
+    chosen = [m for m in (args.models or installed) if m not in excluded and m not in EXTERNAL_DECIDERS]
     caps = {m: capabilities(m) for m in chosen}
     kinds = {m: model_kind(caps[m]) for m in chosen}
+    for name in EXTERNAL_DECIDERS:   # served outside Ollama: always a decision model
+        chosen.append(name)
+        caps[name], kinds[name] = {"decision"}, "decision"
+        print(f"External decision model: {name} at {EXTERNAL_DECIDERS[name]} (it keeps its GPU memory for the "
+              "whole run; for fair speed numbers run it with --suites decision,soc)")
     models = [m for m in chosen if kinds[m] == "chat" and "chat" in suites]
     embed_models = [m for m in chosen if kinds[m] == "embed" and "embed" in suites]
     decision_models = [m for m in chosen if kinds[m] == "decision" and "decision" in suites]

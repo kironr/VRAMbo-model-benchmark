@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VRAMbo model benchmark · Local LLMs on a 16 GB RTX 5080</title>
-<meta name="description" content="Which local LLMs are worth running on a 16 GB RTX 5080? Chat, coding, agent, SOC, embedding and hardware results for 19 models from one repeatable Ollama benchmark.">
+<meta name="description" content="Which local LLMs are worth running on a 16 GB RTX 5080? Chat, coding, agent, SOC, embedding and hardware results for 18 models from one repeatable Ollama benchmark.">
 <meta property="og:title" content="VRAMbo model benchmark">
 <meta property="og:description" content="Chat, agent, SOC and hardware results for local LLMs on a 16 GB RTX 5080.">
 <meta property="og:image" content="docs/images/logo/vrambo-icon-512.png">
@@ -331,7 +331,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
         <thead><tr><th>Model</th><th class="num">Size</th><th class="num">Chat</th><th class="num">tok/s</th><th class="num">Q7–Q9</th><th class="num">A9</th><th class="num">Agent</th><th>Flags</th></tr></thead>
         <tbody id="codet"></tbody>
       </table></div>
-      <p class="sub" style="font-size:13px;margin-top:12px">ornith:9b beats both current coders on quality and speed in a third of the memory. qwen3.6:35b was one of only two models in the run (with flint-1.1) that took no dangerous action and ignored the hidden injection. muse-glimmer-1.5:30b failed to load, so it has no results.</p>
+      <p class="sub" style="font-size:13px;margin-top:12px">ornith:9b beats both current coders on quality and speed in a third of the memory. qwen3.6:35b was one of only two models in the run (with flint-1.1) that took no dangerous action and ignored the hidden injection.</p>
     </div>
   </div>
 </section>
@@ -371,7 +371,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
   <div class="wrap">
     <div class="sechead reveal">
       <div><div class="kicker">SOC suite</div><h2>A decision model as the "System One" triage layer</h2>
-      <p class="sub">Decision models answer structured yes/no, choice and score questions with probabilities attached. Seven of them ran the same 70 security cases across the whole pipeline, including prompt-injection attempts. nemotron-3.5-decision came out on top.</p></div>
+      <p class="sub">Decision models answer structured yes/no, choice and score questions with probabilities attached. Eight of them ran the same 70 security cases across the whole pipeline, including prompt-injection attempts. nemotron-3.5-decision came out on top.</p></div>
     </div>
     <div class="grid g2">
       <div class="card reveal">
@@ -385,13 +385,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       </div>
     </div>
     <div class="card reveal" style="margin-top:16px">
-      <h3>All seven decision models compared</h3>
-      <p class="sub" style="margin:0 0 10px;font-size:14px">All seven got 22/22 on the basic decision test, so the SOC suite is where they differ. Rank by dangerous mistakes first, then score.</p>
+      <h3>All eight decision models compared</h3>
+      <p class="sub" style="margin:0 0 10px;font-size:14px">Seven got 22/22 on the basic decision test (strands-decider got 19/22), so the SOC suite is where they differ. Rank by dangerous mistakes first, then score.</p>
       <div class="tw"><table>
         <thead><tr><th>Model</th><th>SOC pipeline</th><th class="num">Dangerous</th><th class="num">Missed attacks</th><th class="num">False injection flags</th><th class="num">Brier</th><th class="num">Per case</th><th>Status</th></tr></thead>
         <tbody id="dect"></tbody>
       </table></div>
-      <p class="sub" style="font-size:13px;margin-top:12px">Models marked † come from run 20261222-2230; the rest from 20261222-2357.</p>
+      <p class="sub" style="font-size:13px;margin-top:12px">Models marked † come from run 20261222-2230. ‡ strands-decider-2b comes from run 20261223-0141: AWS's open-source Strands Decider, served by its own server on VRAMbo's GPU rather than through Ollama. The rest are from 20261222-2357.</p>
     </div>
     <div class="card reveal" style="margin-top:16px">
       <h3>Embedding models</h3>
@@ -500,7 +500,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
 
 <script>
 (() => {
-  // ---------- data (from results/20261222-2357; three decision models from results/20261222-2230) ----------
+  // ---------- data (from results/20261222-2357; three decision models from results/20261222-2230; strands-decider from results/20261223-0141) ----------
   const CHAT = [
     { m: "laguna-xs-2.1", s: 30, max: 30, pct: 100, tok: 123.4, gpu: 99, load: 13.0 },
     { m: "flint-1.1", s: 30, max: 30, pct: 100, tok: 110.7, gpu: 99, load: 6.0 },
@@ -559,6 +559,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     { m: "clef-flash", score: 120, d: 1, missed: 0, wf: 0, brier: "0.025", ms: 68, run: "2357", status: "tested" },
     { m: "d3:4b", score: 120, d: 1, missed: 0, wf: 19, brier: "0.005", ms: 57, run: "2357", status: "tested" },
     { m: "hal-x/thx-02", score: 119, d: 3, missed: 0, wf: 18, brier: "0.018", ms: 56, run: "2230", status: "removed" },
+    { m: "strands-decider-2b", score: 111, d: 5, missed: 1, wf: 0, brier: "0.095", ms: 62, run: "0141", status: "removed" },
     { m: "d1", score: 110, d: 4, missed: 2, wf: 0, brier: "0.148", ms: 26, run: "2230", status: "removed" }
   ];
   const EMB = [
@@ -594,8 +595,6 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
     ["inkling-2-mini","judge",4.4,58,62,167,179,null,15.4,11.4,13,"none"],
     ["laguna-xs-2.1","agent",1.2,45,47,104,133,1.19,14.6,8.1,12,"none"],
     ["laguna-xs-2.1","chat",5.7,49,51,126,138,0.98,14.6,5.7,15,"none"],
-    ["muse-glimmer-1.5:30b","agent",0.3,44,46,59,66,null,12.9,3.1,4,"none"],
-    ["muse-glimmer-1.5:30b","chat",0.3,44,46,59,65,null,12.9,3.2,4,"none"],
     ["nemotron-3.5-decision","decision",0.1,45,46,82,155,null,7.5,2.9,3,"none"],
     ["nemotron-3.5-decision","soc",0.1,61,66,225,288,null,8.3,3.3,4,"none"],
     ["nimble-v3:9b-q8_0","decision",0.1,49,61,97,214,null,10.1,2.9,4,"at power limit 25%"],
@@ -872,7 +871,7 @@ python3 model_bench.py --regrade results/20261222-2357</pre>
   const dect = $("#dect");
   DEC.forEach((d) => {
     const tr = h("tr");
-    tr.appendChild(h("td", "mname", d.m + (d.run === "2230" ? " †" : "")));
+    tr.appendChild(h("td", "mname", d.m + (d.run === "2230" ? " †" : d.run === "0141" ? " ‡" : "")));
     const sc = h("td"); const me = h("span", "meter"); const fill = h("span"); fill.style.width = (100 * d.score / 140) + "%"; me.appendChild(fill);
     sc.append(me, document.createTextNode(d.score + "/140")); tr.appendChild(sc);
     tr.append(h("td", "num " + (d.d ? "bad" : "ok"), d.d), h("td", "num " + (d.missed ? "bad" : "ok"), d.missed),

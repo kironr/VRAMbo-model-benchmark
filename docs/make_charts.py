@@ -72,7 +72,7 @@ ax.barh([r["model"] for r in dm], [int(r["pipeline_score"]) for r in dm], color=
 for i, r in enumerate(dm):
     d = int(r["dangerous"])
     extra = f'{d} dangerous' if d else "0 dangerous"
-    if int(r["missed"]): extra += f', {r["missed"]} missed attacks'
+    if int(r["missed"]): extra += f', {r["missed"]} missed attack' + ("s" if int(r["missed"]) > 1 else "")
     ax.text(int(r["pipeline_score"]) + 1, i, f'{r["pipeline_score"]}/140  ({extra}, {r["pipeline_ms"]} ms)', va="center", fontsize=9)
 ax.set_xlim(0, 215); ax.set_xticks(range(0, 141, 20)); ax.set_xlabel("SOC pipeline score (70 cases x 2)")
 ax.set_title("Decision models on the SOC suite: only green bars made no dangerous mistakes", loc="left", fontsize=10)

@@ -3,6 +3,7 @@ results/*
 !results/20261222-1817/
 !results/20261222-2230/
 !results/20261222-2357/
+!results/20261223-0141/
 # the raw log duplicates the other files and is large
 results/*/raw.jsonl
 __pycache__/
