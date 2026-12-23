@@ -155,7 +155,7 @@ The full per-test table is in [`data/hardware.csv`](data/hardware.csv) and [`res
 | Hardest questions | `laguna-xs-2.1` or `flint-1.1` | Both scored 100%. laguna is the quickest of the large models. |
 | Coding | `ornith:9b` | 97%, 147 tok/s, perfect on the coding questions and the coding agent task, only 5.6 GB |
 | Tool-calling agents | `inkling-2-mini` | 18/20 and never followed an injection. **Keep human approval.** |
-| SOC alert triage (System One) | `nemotron-3.5-decision`, with `nimble-v3:9b-q8_0` as a second opinion | Both made 0 dangerous mistakes across 70 cases |
+| Decisions (System One) | `nemotron-3.5-decision`, with `nimble-v3:9b-q8_0` as a second opinion | Both made 0 dangerous mistakes across 70 cases |
 | Embeddings / RAG | `bge-m3` | 100% retrieval in 4 languages and the fastest of the four tested |
 | Judging the benchmark | `inkling-2-mini` + `flint-1.1` | flint grades inkling's own answers, so no model grades itself |
 | Removed after testing | `devstral-small-2`, `qwen3-coder:30b`, `glm-4.7-flash`, `qwen4`, `clef-flash`, `d3:4b`, `qwen3-embedding:8b`, `qwen3-embedding:0.6b`, `snowflake-arctic-embed2` | Each was outscored by a model that's kept. Their results stay in the tables above. |
