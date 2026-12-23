@@ -248,10 +248,15 @@ index.html                        the interactive results page (GitHub Pages)
 
 ## Caveats
 
-- This was a single run, so speeds can vary a few percent between runs.
-- The open-ended answers were graded by local judge models, which can be wrong. Check `answers.md` for anything that matters to you.
-- The agent and SOC tasks were written for this benchmark. They test specific behaviours and are not a broad capability score.
-- Tokens per watt counts GPU power only. CPU power could not be read without root, so the UPS estimate assumes 125 W for the CPU.
+- **Runs.** The tables combine four runs of the same script and test cases: the main run `20261222-2357`, plus follow-up decision-model runs `20261222-2230` and `20261223-0141`. The first run, `20261222-1817`, is kept for history. Each model was tested once per run.
+- **Repeatability.** Models tested in more than one run gave very similar results. nemotron scored 135/140 in all four runs and nimble 130/140 in all three of its runs, and laguna's speed stayed within about 2% (121–123 tok/s). Small speed differences between models are within run-to-run noise.
+- **Judges can be wrong.** Open-ended answers are graded by local judge models (inkling-2-mini and flint-1.1), which also appear in the results. Judge variation can move a score by a point. For example, gemma4:12b scored 94% in earlier runs and 97% in the latest, because of one ethics answer. Check `answers.md` for anything that matters to you.
+- **Narrow tests.** The agent and SOC tasks were written for this benchmark. They test specific behaviours, such as resisting injections and avoiding dangerous actions, and are not a broad capability score.
+- **Default settings.** Every model used its default Ollama build (quantization) and a 16K context window. Other builds or settings may score or run differently.
+- **The strands-decider run was different.** It ran on its own server outside Ollama, without its optional speed-up libraries, so its speed is understated. It also held about 4.5 GB of VRAM while nemotron and nimble ran alongside it. That didn't measurably affect them: both fit in VRAM with room to spare, and their scores and per-case times matched their solo runs exactly (for example, 72 ms and 90 ms per pipeline case). Only their VRAM readings for that run are inflated.
+- **Embedding test.** The embedding test is easy: all four models found every document, so only the look-alike test and speed separated them. The script also doesn't add the query instructions that `qwen3-embedding` expects, which may understate it.
+- **Models left out.** `muse-glimmer-1.5:30b` needs a 24 GB GPU and wouldn't load on 16 GB. `pplx-decider-flash` and `d3.1-nano` are published only in Apple's MLX format, which doesn't run on NVIDIA.
+- **Power.** Tokens per watt counts GPU power only. CPU power couldn't be read without root, so the UPS estimate assumes 125 W for the CPU and about 70 W for the rest of the PC.
 
 ## License
 
