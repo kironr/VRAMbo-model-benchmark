@@ -257,7 +257,6 @@ index.html                        the interactive results page (GitHub Pages)
 - **Default settings.** Every model used its default Ollama build (quantization) and a 16K context window. Other builds or settings may score or run differently.
 - **The strands-decider run was different.** It ran on its own server outside Ollama, without its optional speed-up libraries, so its speed is understated. It also held about 4.5 GB of VRAM while nemotron and nimble ran alongside it. That didn't measurably affect them: both fit in VRAM with room to spare, and their scores and per-case times matched their solo runs exactly (for example, 72 ms and 90 ms per pipeline case). Only their VRAM readings for that run are inflated.
 - **Embedding test.** The embedding test is easy: all four models found every document, so only the look-alike test and speed separated them. The script also doesn't add the query instructions that `qwen3-embedding` expects, which may understate it.
-- **Models left out.** `muse-glimmer-1.5:30b` needs a 24 GB GPU and wouldn't load on 16 GB. `pplx-decider-flash` and `d3.1-nano` are published only in Apple's MLX format, which doesn't run on NVIDIA.
 - **Power.** Tokens per watt counts GPU power only. CPU power couldn't be read without root, so the UPS estimate assumes 125 W for the CPU and about 70 W for the rest of the PC.
 
 ## License
