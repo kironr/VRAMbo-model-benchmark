@@ -29,7 +29,7 @@ While it runs, it also reads the GPU's sensors (read-only) to report temperature
 | **Best new model** | `ornith:9b`: **97% at 147 tok/s** in only 5.6 GB, and perfect on every coding question and the coding agent task |
 | **Best agent** | `inkling-2-mini` and `laguna-xs-2.1` both scored **18/20**. **No model was perfect.** |
 | **Prompt injection** | 6 of 10 chat models **followed an instruction hidden in a tool result** |
-| **SOC decisions** | `nemotron-3.5-decision` scored **135/140** with **0 dangerous mistakes**. Only 3 of 8 decision models tested made no dangerous mistakes. |
+| **Decisions** | `nemotron-3.5-decision` scored **135/140** with **0 dangerous mistakes**. Only 3 of 8 decision models tested made no dangerous mistakes. |
 | **Embeddings** | `bge-m3` stayed best: **100%** retrieval in 4 languages at 243 texts/s. None of the 3 challengers beat it. |
 | **Thermals** | **No throttling** in any test. The hottest GPU reading was **69 °C**. |
 | **UPS headroom** | Estimated peak draw for the whole PC is about **534 W**, 67% of an 800 W UPS |
