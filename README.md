@@ -2,6 +2,8 @@
 
 Testing which local LLMs are worth running on one 16 GB consumer GPU, using a single, repeatable script.
 
+**Interactive results page:** https://kironr.github.io/VRAMbo-model-benchmark/
+
 This repo holds the benchmark script (`model_bench.py`), the results of a full run, and the data behind every chart.
 
 The script tests one model at a time across five suites:
@@ -184,6 +186,8 @@ data/*.csv                        the numbers behind every chart and table
 docs/METHODOLOGY.md               how each suite works and is scored
 docs/images/                      charts used in this README
 docs/make_charts.py               regenerates the charts from data/ (needs matplotlib)
+index.html                        the interactive results page (GitHub Pages)
+.github/workflows/pages.yml       publishes index.html to GitHub Pages on every push to main
 ```
 
 ## Caveats
