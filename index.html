@@ -7,8 +7,10 @@
 <meta name="description" content="Which local LLMs are worth running on a 16 GB RTX 5080? Chat, agent, SOC, embedding and hardware results from one repeatable Ollama benchmark.">
 <meta property="og:title" content="VRAMbo model benchmark">
 <meta property="og:description" content="Chat, agent, SOC and hardware results for local LLMs on a 16 GB RTX 5080.">
-<meta property="og:image" content="docs/images/chat_quality_vs_speed.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2322d3ee'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 20h8l8 22 8-22h8L36 48h-8z' fill='%230b1020'/%3E%3C/svg%3E">
+<meta property="og:image" content="docs/images/logo/vrambo-icon-512.png">
+<link rel="icon" href="docs/images/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="docs/images/logo/vrambo-icon-64.png">
+<link rel="apple-touch-icon" href="docs/images/logo/vrambo-icon-180.png">
 <style>
 :root {
   --radius: 16px;
@@ -83,6 +85,11 @@ code { font-family: var(--mono); font-size: .88em; background: var(--panel-hover
 .nav .wrap { display: flex; align-items: center; gap: 18px; height: 60px; }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); letter-spacing: -.01em; }
 .brand:hover { text-decoration: none; }
+.logo-img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 40px; align-items: center; }
+.hero-logo { width: clamp(180px, 22vw, 260px); height: auto; filter: drop-shadow(0 24px 48px rgba(200,245,58,.18)); animation: float 6s ease-in-out infinite; }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } .hero-logo { width: 96px; order: -1; animation: none; } }
 .logo { width: 30px; height: 30px; border-radius: 9px; background: var(--grad); display: grid; place-items: center; color: #0b1020; font-weight: 800; font-size: 15px; }
 .links { display: flex; gap: 4px; margin-left: auto; overflow-x: auto; scrollbar-width: none; }
 .links::-webkit-scrollbar { display: none; }
@@ -218,7 +225,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 
 <nav class="nav" aria-label="Sections">
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true">V</span>VRAMbo bench</a>
+    <a class="brand" href="#top"><img class="logo-img" src="docs/images/logo/vrambo-icon-64.png" width="32" height="32" alt="">VRAMbo bench</a>
     <div class="links">
       <a href="#findings">Findings</a>
       <a href="#chat">Chat</a>
@@ -240,10 +247,11 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
 </nav>
 
 <header class="hero" id="top">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div>
     <span class="eyebrow"><span class="dot"></span>Full run · 22 Dec 2026 · results/20261222-1817</span>
     <h1>Which local LLMs are worth running on <span class="gradtext">16 GB of VRAM?</span></h1>
-    <p class="lead">Seven chat models, a decision model and an embedding model, each tested one at a time on a home AI workstation. Every model went through the same questions, tool-calling agent tasks, 70 security-operations cases and live GPU sensor readings.</p>
+    <p class="lead">Seven chat models, a decision model and an embedding model, each tested one at a time. Every model went through the same questions, tool-calling agent tasks, 70 security-operations cases and live GPU sensor readings.</p>
     <div class="specs">
       <span class="spec"><b>GPU</b>RTX 5080 · 16 GB</span>
       <span class="spec"><b>CPU</b>i9-14900KF</span>
@@ -251,6 +259,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wr
       <span class="spec"><b>OS</b>Ubuntu</span>
       <span class="spec"><b>Runtime</b>Ollama</span>
     </div>
+    </div>
+    <img class="hero-logo" src="docs/images/logo/vrambo-icon-512.png" width="260" height="260" alt="VRAMbo logo: a lime V on a chip">
   </div>
 </header>
 
