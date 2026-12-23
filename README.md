@@ -11,7 +11,7 @@ The script tests one model at a time across five suites:
 - general chat questions
 - embeddings
 - decision models
-- 70 security decision cases, covering every stage of a security operations (SOC) workflow
+- 70 security decision cases, covering every stage of a security operations workflow
 - a 10-task tool-calling agent suite
 
 While it runs, it also reads the GPU's sensors (read-only) to report temperature, power, throttling and tokens per watt.
